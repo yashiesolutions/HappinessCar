@@ -1,0 +1,65 @@
+<ion-content class="login-page">
+  <div class="headerDiv">
+    <img class="introImg" src="../../assets/images/carBg.png" />    
+  </div>
+
+  <div class="content-box text-center">
+    <div class="form-container">
+    <!-- <img class="introImg" src="./assets/images/bg.png" /> -->
+    <div class="top-text">
+      <h4>Let's take a trip!</h4>
+    </div> 
+
+    <div *ngIf="!otpSent">
+      <div class="mobile-input">
+        <ion-item lines="none">
+          <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+
+          <ion-label slot="start" class="country-code">+91 India</ion-label>
+
+          <ion-input
+            type="tel"
+            maxlength="10"
+            [(ngModel)]="mobile"
+            placeholder="Phone Number"
+            (keyup.enter)="sendOTP()"
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="below-text">
+        <h6>We will send OTP for verification</h6>
+      </div>
+    </div>
+
+    <div *ngIf="otpSent">
+      <div class="mobile-input">
+          <div class="below-text">
+          <h6>Enter OTP recieved through SMS</h6>
+      </div>
+
+      <ng-otp-input (onInputChange)="onOtpChange($event)" *ngIf="otpSent" placeholder="Enter OTP"
+                [config]="{length:4,allowNumbersOnly:true,inputClass: 'custom-otp-input'}"></ng-otp-input> 
+      </div>
+    </div>
+
+    <ion-button
+      expand="block"
+      class="custom-btn"
+      *ngIf="!otpSent"
+      (click)="sendOTP()"
+    >
+      Send OTP
+    </ion-button>
+    <ion-button
+      expand="block"
+      class="custom-btn"
+      *ngIf="otpSent"
+      (click)="verifyOTP()"
+    >
+      Verify OTP
+    </ion-button>
+  </div>
+  </div>
+  
+</ion-content>

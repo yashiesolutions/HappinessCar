@@ -1,0 +1,377 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "~@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import '~@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+// .p10 {
+//     padding: 10px;
+// }
+
+// .mt35 {
+//     margin-top: 35px;
+// }
+
+// .pb15 {
+//     padding-bottom: 15px;
+// }
+
+// .clear {
+//     clear: both;
+//     float: none;
+// }
+
+// .mat-calendar-body-selected {
+//     background-color: #19a8a6 !important;
+// }
+
+// .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+//     border-color: #0a7fac;
+// }
+
+// .mat-calendar-body-cell-content,
+// .mat-icon-button,
+// .mat-mdc-focus-indicator,
+// .mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+// .mat-ripple,
+// .mat-stroked-button {
+//     border-radius: 5px !important;
+// }
+
+// .mat-datepicker-toggle .mat-mdc-button-base {
+//     margin-right: 0;
+//     padding: 0;
+//     width: 40px;
+//     height: 40px;
+// }
+
+// .mat-icon-button,
+// .mat-calendar-period-button,
+// .mat-stroked-button {
+//     background: #0a7fac;
+//     color: #fff !important;
+// }
+
+// .mat-icon-button {
+//     margin-right: 5px !important;
+// }
+
+// .mat-datepicker-content .time-container {
+//     padding-top: 15px;
+// }
+
+// .mat-calendar-table-header tr:first-child th {
+//     padding: 8px 0 8px;
+//     font-size: 14px;
+// }
+
+// .mat-calendar-table-header tr:first-child {
+//     background: #19a8a6;
+//     color: #fff;
+
+// }
+
+// .mat-datepicker-content,
+// .cdk-overlay-pane,
+// .mat-dialog-container {
+//     min-width: 300px;
+//     padding: 0 !important;
+// }
+
+// .mat-mdc-form-field {
+//     width: 100%;
+// }
+
+// .mat-mdc-tab-list {
+//     transform: translateX(0px);
+//     border: solid 1px #eee;
+//     margin: 0 5px;
+//     border-radius: 10px;
+// }
+
+// .mdc-tab-indicator--active {
+//     background: #19a8a6 !important;
+// }
+
+// .mdc-tab-indicator--active .mdc-tab__text-label {
+//     color: #fff !important;
+// }
+
+// .mdc-tab-indicator .mdc-tab-indicator__content--underline {
+//     border: none;
+// }
+
+// .mat-mdc-tab-body-wrapper {
+//     margin: 0 5px;
+//     padding: 0 0 15px 0;
+
+// }
+
+// .mat-mdc-tab-body {
+//     top: 15px !important;
+// }
+
+// .mat-mdc-tab-header {
+//     height: 45px;
+// }
+
+// .mat-mdc-tab {
+//     height: 43px !important;
+// }
+
+// ion-searchbar input {
+//     padding: 0 !important;
+// }
+
+// ion-searchbar item-inner {
+//     padding-right: 0;
+// }
+
+// .mat-mdc-form-field-focus-overlay {
+//     background-color: transparent;
+// }
+
+// .mdc-text-field--filled .mdc-line-ripple::after {
+//     border-bottom-color: transparent;
+// }
+
+// .mdc-text-field--filled:not(.mdc-text-field--disabled):hover .mdc-line-ripple::before {
+//     border-bottom-color: transparent;
+// }
+
+// .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+//     border-bottom: none;
+// }
+
+// .mat-mdc-form-field-flex {
+//     height: 42px !important;
+// }
+
+// .mat-mdc-form-field-infix {
+//     height: 42px;
+//     padding-top: 8px !important;
+// }
+
+// .mat-mdc-text-field-wrapper {
+//     border: solid 1px #ccc;
+//     border-radius: 5px;
+//     background-color: #fff;
+
+// }
+
+// .mdc-text-field--filled {
+//     border-radius: 5px !important;
+//     background-color: #fff !important;
+// }
+
+// .mat-mdc-icon-button {
+//     --mat-mdc-button-persistent-ripple-color: transparent;
+// }
+
+// .mat-mdc-form-field-subscript-wrapper {
+//     height: 15px;
+// }
+
+// .innerTabs .mat-mdc-tab-list {
+//     margin: 0px;
+// }
+
+// .innerTabs .mdc-tab {
+//     border-radius: 100px !important;
+//     border: solid 1px #eee;
+// }
+
+
+// .innerTabs .mat-mdc-tab-list {
+//     border: none;
+// }
+
+// .innerTabs .mat-ripple {
+//     border-radius: 100px !important;
+// }
+
+// .innerTabs .mdc-tab-indicator--active {
+//     background: #0a7fac;
+// }
+
+// .datePicker .mat-datepicker-toggle-default-icon {
+//     color: #fff;
+//     margin-left: 6px;
+//     font-size: 12px;
+//     width: 20px !important;
+//     margin-top: -6px;
+//     float: left;
+// }
+
+// .mat-mdc-form-field-icon-suffix,
+
+// .mat-mdc-focus-indicator,
+// mat-datepicker-toggle {
+//     height: 40px;
+//     width: 40px;
+//     display: inline-block;
+//     float: left;
+//     padding: 0 !important;
+// }
+
+// .mat-datepicker-toggle .mat-mdc-button-base {
+//     padding: 0px !important;
+// }
+
+// .datePicker .mat-mdc-form-field-icon-suffix {
+//     border-radius: 50%;
+//     width: 32px;
+//     height: 32px;
+//     overflow: hidden;
+//     background: #0a7fac;
+//     margin-right: 10px;
+// }
+
+// .mt20 {
+//     margin-top: 20px;
+// }
+
+// br {
+//     clear: both;
+// }
+
+// ion-title {
+//     padding-left: 0;
+// }
+
+// .mt10 {
+//     margin-top: 10px;
+// }
+
+
+.my-toast {
+    --background: #333 !important;
+    color: #fff;
+    text-align: center;
+}
+
+// // ion-toolbar {
+// //     border-bottom-left-radius: 10px;
+// //     border-bottom-right-radius: 10px;
+// // }
+// // ion-header::after {
+// //     display: none;
+// // }
+// ion-button {
+//     font-family: "Work Sans", sans-serif !important;
+// }
+// .text-right {
+//     text-align: right;
+// }
+
+ion-segment-button {
+  --color-checked: transparent !important;
+}
+
+// ion-segment::part(indicator) {
+//   display: none !important;
+// }
+
+/* -------- First Segment (Yellow Active) -------- */
+// .yellow-segment ion-segment-button.segment-button-checked::part(native) {
+//   background: var(--ion-color-warning);
+//   color: #fff;
+//   font-weight: bold;
+// }
+
+// /* -------- Second Segment (Black Active) -------- */
+// .black-segment ion-segment-button.segment-button-checked::part(native) {
+//   background: #000;
+//   color: #fff;
+//   font-weight: bold;
+// }
+
+
+
+/* Common reset for all tabs */
+.mat-mdc-tab {
+  background: transparent;
+  color: #000 !important; /* Unselected black */
+  border-radius: 20px;
+  margin: 3px;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Hide default material underline */
+.mat-mdc-tab .mdc-tab-indicator {
+  display: none !important;
+}
+
+/* -------- Yellow Tabs (active) -------- */
+.yellow-tabs .mat-mdc-tab.mdc-tab--active {
+  background: #fcb900; /* Yellow */
+  color: #fff !important; /* Selected white */
+  font-weight: bold;
+}
+
+/* -------- Black Tabs (active) -------- */
+.black-tabs .mat-mdc-tab.mdc-tab--active {
+  background: #000; /* Black */
+  color: #fff !important; /* Selected white */
+  font-weight: bold;
+}
+
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+  color: #fff !important;
+}
+
+.mat-mdc-tab-header {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    padding: 2pt 0pt 0pt 4pt;
+}
+
+.mat-mdc-text-field-wrapper {
+    /* height: auto; */
+    flex: auto;
+}
+
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+
+.mat-mdc-tab.mdc-tab {
+    height: 39px !important;
+    flex-grow: 0;
+}
+// .yellow-tabs .mat-mdc-tab.mdc-tab--active { background: #fcb900; }
+// .black-tabs .mat-mdc-tab.mdc-tab--active { background: #000; color: #fff;}
+
+.text-center{
+  text-align: center;
+}
+
+.no-padding{
+  padding: 0pt !important
+}

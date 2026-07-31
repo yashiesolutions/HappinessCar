@@ -1,0 +1,292 @@
+.login-page {
+  text-align: center;
+
+  // Background image with overlay
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   top: 0;
+  //   left: 0;
+  //   right: 0;
+  //   bottom: 0;
+
+  //   // background: #ffb200; // or background image
+  //   opacity: 0.2;
+
+  //   backdrop-filter: blur(10px); // 👈 blur effect
+  //   -webkit-backdrop-filter: blur(10px); // for Safari
+
+  //   z-index: -1;
+  // }
+
+  // Top heading text
+  .top-text {
+    padding-bottom: 20pt;
+  }
+
+  .below-text {
+        padding-top: 5pt;
+    margin-bottom: 30pt;
+  }
+
+  // Form container
+  .form-container {
+    margin-top: 40px;
+    padding: 10px 20px 18px 20px;
+
+    .label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-align: left;
+      color: #000000;
+    }
+
+    .mobile-input {
+      ion-item {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        --min-height: 48px;
+        --background: rgba(255, 255, 255, 0.8);
+      }
+    }
+
+    .captcha-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 20px;
+
+      ion-input {
+        width: 100%;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #ccc;
+        font-size: 14px;
+        --background: rgba(255, 255, 255, 0.8);
+      }
+
+      .captcha {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        background: #ffb200;
+        padding: 10px 14px;
+        border-radius: 6px;
+
+        .code {
+          font-size: 22px;
+          font-weight: bold;
+          letter-spacing: 4px;
+        }
+
+        ion-icon {
+          margin-left: 10px;
+          font-size: 22px;
+        }
+      }
+    }
+
+    // .start-btn {
+    //   background: #292a2a !important;
+    //   color: #ffffff !important;
+    //   font-weight: bold;
+    //   border-radius: 30px;
+    //   height: 48px;
+    //   text-transform: none;
+    // }
+  }
+}
+
+.country-code {
+  color: #46454578 !important;
+}
+
+.introImg {
+  width: 100% !important;
+  // opacity: 0.5;
+  height: 225pt;
+}
+
+ion-button.custom-btn {
+  --background: #292a2a !important; /* same as login */
+  --color: #fff;
+  --border-radius: 25px;
+  --box-shadow: 0 4px 8px rgba(0, 150, 136, 0.3);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+ng-otp-input {
+  margin-bottom: 25pt;
+  display: block; // ensure margin works
+}
+
+.trip-header {
+  background: #ffb200ba;
+  color: #000;
+  text-align: center;
+}
+
+.trip-header ion-toolbar {
+  background: #ffb200;
+  color: #000;
+}
+
+// ion-content {
+//   // --background: #fff;
+//   // border-top-left-radius: 30px;
+//   // border-top-right-radius: 30px;
+//   // margin-top: -40px !important;          /* pull content up over header */
+//   // padding-top: 20px !important;          /* push content text down again */
+//   // z-index: 10;
+//   position: relative;
+//   box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+//   overflow: hidden;
+// }
+
+// ion-content {
+//   --offset-top: 0px;                  /* ignore header offset */
+//   --background: #fff !important;          /* make content background transparent */
+//     //   position: absolute;
+//     // z-index: 999999;
+// }
+
+// ion-content {
+//   --background: none;
+//   position: relative;
+//   z-index: 1; /* keep content above */
+// }
+
+// ion-content {
+//   --background: none;
+//   position: relative;
+//   z-index: 1; /* keep content above */
+// }
+
+// ion-content::before {
+//   content: "";
+//   position: absolute;
+//   top: 0;
+//   right: 0;
+//   bottom: 0;
+//   left: 0;
+//   background: url("../../assets/images/bg-illustration.png") no-repeat center
+//     center fixed;
+//   background-size: cover;
+//   opacity: 0.5; /* <-- control opacity here */
+//   z-index: -1; /* stay behind actual content */
+// }
+
+.trip-header ion-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.trip-type {
+  margin: 10px auto;
+  background: #000;
+  color: #fff;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.trip-info {
+  text-align: center;
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+
+.price-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.price-tabs button {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.price-tabs button.active {
+  background: #ffb200;
+  border: 1px solid #ffb200;
+  color: #000;
+}
+
+.cab-card {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+  align-items: center;
+}
+
+.car-image {
+  position: relative;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ffb200;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.cab-details h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cab-details p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.cab-details h5 {
+  margin: 5px 0;
+  color: #000;
+  font-weight: bold;
+}
+
+.cab-details del {
+  margin-left: 5px;
+  color: #ffb200;
+  font-weight: 500;
+}
+
+.content-box {
+      background: #fff;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    padding: 0pt 15pt 0pt 15pt;
+    margin-top: -25px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    z-index: 999999999;
+    width: 100% !important;
+    height: -webkit-fill-available;
+}
+
+.custom-otp-input {
+  width: 40px !important;   /* box width */
+  height: 40px !important;  /* box height */
+  margin: 0 8px;            /* space between boxes */
+  font-size: 20px;          /* larger text */
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}

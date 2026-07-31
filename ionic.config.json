@@ -1,0 +1,7 @@
+{
+  "name": "HappinessCar",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

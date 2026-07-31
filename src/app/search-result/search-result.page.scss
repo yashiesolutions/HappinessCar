@@ -1,0 +1,142 @@
+.trip-header {
+  background: #ffb200ba;
+  color: #000;
+  text-align: center;
+}
+
+.trip-header ion-toolbar {
+  background: #ffb200;
+  color: #000;
+}
+
+// ion-content {
+//   --background: #fff;
+//   border-top-left-radius: 30px;
+//   border-top-right-radius: 30px;
+//   margin-top: -40px !important;          /* pull content up over header */
+//   padding-top: 20px !important;          /* push content text down again */
+//   z-index: 10;
+//   position: relative;
+//   box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+//   overflow: hidden;
+// }
+
+ion-content {
+  --offset-top: 0px;                  /* ignore header offset */
+  --background: transparent;          /* make content background transparent */
+    //   position: absolute;
+    // z-index: 999999;
+}
+
+.trip-header ion-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.trip-type {
+  margin: 10px auto;
+  background: #000;
+  color: #fff;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.trip-info {
+  text-align: center;
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+
+.price-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.price-tabs button {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.price-tabs button.active {
+  background: #ffb200;
+  border: 1px solid #ffb200;
+  color: #000;
+}
+
+.cab-card {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+  align-items: center;
+}
+
+.car-image {
+  position: relative;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ffb200;
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.cab-details h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cab-details p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.cab-details h5 {
+  margin: 5px 0;
+  color: #000;
+  font-weight: bold;
+}
+
+.cab-details del {
+  margin-left: 5px;
+  color: #ffb200;
+  font-weight: 500;
+}
+
+// .content-box {
+//   background: #fff;
+//   border-top-left-radius: 60px;
+//   border-top-right-radius: 60px;
+//   padding: 15px;
+//   margin-top: -10px;
+//   box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+// }
+
+.headerDiv{
+    text-align: center;
+    background: linear-gradient(to bottom, #FFD54F, #FFF);;
+    height: 115pt;
+}
+
+.content-box {
+    background: #fff;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    margin-top: -15pt;
+    min-height: 100%;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);    
+}

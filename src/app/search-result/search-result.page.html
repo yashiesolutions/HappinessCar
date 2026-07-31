@@ -1,0 +1,60 @@
+<ion-header class="trip-header">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Trip Details</ion-title>    
+  </ion-toolbar>  
+</ion-header>
+
+<ion-content>
+  <div class="headerDiv">
+    <div class="trip-type">
+    <span>{{ searchResult.type == 'Roundway' ? 'Round Trip' : (searchResult.type == 'Oneway' ? 'One Way Trip' : 'Local') }}</span>
+  </div>
+
+  <div class="trip-info">
+    <p *ngIf="searchResult.type=='Roundway'">
+      {{searchResult.pickup_address}} → {{searchResult.destination_address}} → {{searchResult.pickup_address}}
+    </p>
+    <p *ngIf="searchResult.type=='Oneway'">
+      {{searchResult.pickup_address}} → {{searchResult.destination_address}}
+    </p>
+    <p *ngIf="searchResult.type=='local'">
+      {{searchResult.pickup_address}}
+    </p>
+
+    <p *ngIf="searchResult.type=='Roundway'">
+      {{searchResult.pickup_date | date:'MMM d, y hh:mm a'}} - {{searchResult.return_date | date:'MMM d, y hh:mm a'}}
+    </p>
+    <p *ngIf="searchResult.type!='Roundway'">
+      {{searchResult.pickup_date | date:'MMM d, y hh:mm a'}}
+    </p>
+  </div>
+  </div>
+  <div class="content-box">
+  <ion-grid>
+    <ion-row class="cab-card" *ngFor="let car of cars" (click)="gotoCar(car.type_id)">
+      <ion-col size="4" class="car-image">        
+        <img [src]="car.type_img" />
+      </ion-col>
+      <ion-col size="8">
+        <div class="cab-details">
+          <h4>{{car.type_name}}</h4>
+          <!-- <p>{{car.description}}</p> -->
+          <!-- <h5>
+            ₹{{ car.amount | number:'1.0-0'}}
+            <del>₹{{ car.strike_price | number:'1.0-0'}}</del>
+          </h5> -->
+          <h5 *ngIf="searchResult.type=='Roundway'"> ₹{{ car.amount | number:'1.0-0'}} <del> ₹ {{ car.strike_price|
+              number:'1.0-0' }}</del></h5>
+          <h5 *ngIf="searchResult.type=='Oneway'"> ₹{{ car.amount * days | number:'1.0-0'}} <del> ₹ {{ (car.amount +
+              car.driver_da + car.gst_amount) * days | number:'1.0-0' }}</del></h5>
+          <h5 *ngIf="searchResult.type=='Local'"> ₹{{ car.amount * days | number:'1.0-0'}} <del> ₹ {{ (car.amount +
+              car.driver_da + car.gst_amount) * days | number:'1.0-0' }}</del></h5>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  </div>
+</ion-content>

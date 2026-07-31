@@ -1,0 +1,128 @@
+// Ionic Variables and Theming. For more info, please see:
+// http://ionicframework.com/docs/theming/
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons&display=block');
+
+/** Ionic CSS Variables **/
+:root {
+  /** primary **/
+  --ion-color-primary: #19a8a6;
+  --ion-color-primary-rgb: 254, 206, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #fad638;
+  --ion-color-primary-tint: #fde36b;
+
+  /** secondary **/
+  --ion-color-secondary: #0a7fac;
+  --ion-color-secondary-rgb: 24, 168, 166;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #11c5c2;
+  --ion-color-secondary-tint: #1be8e5;
+
+  /** success **/
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /** warning **/
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ac08;
+  --ion-color-warning-tint: #ffca22;
+
+  /** danger **/
+  --ion-color-danger: #eb445a;
+  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cf3c4f;
+  --ion-color-danger-tint: #ed576b;
+
+}
+
+.ng-otp-input-wrapper[_ngcontent-yrt-c89] .otp-input[_ngcontent-yrt-c89]:not(:last-child) {
+    margin-right: 12pt !important;
+    width: 30pt !important;
+    height: 30pt !important;
+}
+
+// .mat-step-icon-selected {
+//   --background: red;
+// }
+
+// .btn-primary {
+//   --border-radius: 100px;
+//   --padding-start: 35px;
+//   --padding-end: 35px;
+//   display: block;
+//   margin: 0 auto;
+//   width: 200px;
+//   font-weight: 500;
+// }
+
+// .text-center {
+//   text-align: center;
+// }
+
+// .mb0 {
+//   margin-bottom: 0;
+// }
+
+// body {
+//   // font-family: 'Work Sans', sans-serif;
+//   font-family: 'Work Sans', sans-serif;
+// }
+
+// p {
+//   font-family: 'Work Sans', sans-serif;
+//   font-weight: 500;
+//   color: #000;
+// }
+
+// ion-label {
+//   font-family: "Work Sans", sans-serif !important;
+//   font-weight: 500;
+//   color: #333;
+//   margin-bottom: 5px;
+//   display: inline-block;
+// }
+
+// ion-input,
+// span,
+// ion-searchbar,
+// mat-form-field {
+//   font-family: "Work Sans", sans-serif !important
+// }
+
+// ion-button {
+//   font-family: "Source Sans Pro", sans-serif;
+//   font-weight: bold;
+// }
+
+// ion-content {
+//   --background: #fff;
+//   border-top-left-radius: 30px;
+//   border-top-right-radius: 30px;
+//   margin-top: -40px !important;          /* pull content up over header */
+//   padding-top: 20px !important;          /* push content text down again */
+//   z-index: 10;
+//   position: relative;
+//   box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+//   overflow: hidden;
+// }
+
+
+// .content-box {
+//   background: transparent;    /* no background here */
+//   border-radius: 0;
+//   box-shadow: none;
+//   padding: 15px;
+// }

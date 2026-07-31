@@ -1,0 +1,16 @@
+/* Accordion Header */
+.accordion-header {
+  --background: #fbdf83; /* Theme tone */
+  --color: #000000; /* White text */
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* Accordion Content */
+.accordion-content {
+  background: #fff7e6;  /* Light shaded version of warning (you can tweak) */
+  border-radius: 0 0 8px 8px;
+  color: #444;
+  font-size: 14px;
+}

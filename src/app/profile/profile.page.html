@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>    
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Email -->
+  <ion-item>
+    <ion-icon slot="start" name="mail-outline"></ion-icon>
+    <ion-input placeholder="Enter Email" type="email" [(ngModel)]="email"></ion-input>
+  </ion-item>
+
+  <!-- Mobile -->
+  <ion-item>
+    <ion-icon slot="start" name="call-outline"></ion-icon>
+    <ion-input placeholder="Enter Mobile Number" [(ngModel)]="mobile" disabled></ion-input>
+  </ion-item>
+
+  <!-- Name -->
+  <ion-item>
+    <ion-icon slot="start" name="person-outline"></ion-icon>
+    <ion-input placeholder="Enter Name" [(ngModel)]="name"></ion-input>
+  </ion-item>
+
+  <!-- Gender -->
+  <!-- <div class="gender-box">
+    <div (click)="male()">
+      <img src="assets/images/male.png" alt="Male" [class.active]="classApplied">
+      <label [class.active]="classApplied">Male</label>
+    </div>
+    <div (click)="female()">
+      <img src="assets/images/female.png" alt="Female" [class.active]="classApplied2">
+      <label [class.active]="classApplied2">Female</label>
+    </div>
+  </div> -->
+
+  <div class="gender-box">
+  <div class="gender-option" (click)="selectGender('male')">
+    <img src="assets/images/male.png" alt="Male">
+    <label>Male</label>
+  </div>
+  <div class="gender-option" (click)="selectGender('female')">
+    <img src="assets/images/female.png" alt="Female">
+    <label>Female</label>
+  </div>
+</div>
+
+  <!-- Address -->
+  <ion-item>
+    <ion-icon slot="start" name="location-outline"></ion-icon>
+    <ion-textarea rows="6" cols="20" [(ngModel)]="address" placeholder="Residence address"></ion-textarea>
+  </ion-item>
+
+  <!-- Button -->
+  <ion-button expand="block" class="custom-btn" (click)="updateProfile()">Update Profile</ion-button>
+
+</ion-content>

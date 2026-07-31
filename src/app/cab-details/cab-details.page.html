@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Booking Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngFor="let car of cars">
+    <ion-row *ngIf="car.type_id==car_id" class="car-card">
+      <!-- Car Image + Title -->
+      <div class="car-header">
+        <img [src]="car.type_img" class="car-img" />
+        <h2 class="car-title">{{car.type_name}}</h2>
+      </div>
+
+      <!-- Price Section -->
+      <h3 class="rate" *ngIf="booking_type=='Roundway'">
+        ₹ {{car.amount | number:'1.0-0'}}
+        <del
+          >₹ {{(car.strike_price + car.driver_da + car.gst_amount + 300) * days
+          | number:'1.0-0'}}</del
+        >
+      </h3>
+
+      <h3 class="rate" *ngIf="booking_type=='Oneway'">
+        ₹ {{(car.amount) * days | number:'1.0-0'}}
+        <del
+          >₹ {{(car.amount + car.driver_da + car.gst_amount) * days |
+          number:'1.0-0'}}</del
+        >
+      </h3>
+
+      <h3 class="rate" *ngIf="booking_type=='Local'">
+        ₹ {{ car.amount * days | number:'1.0-0'}}
+        <del
+          >₹ {{ (car.amount + car.driver_da + car.gst_amount) * days |
+          number:'1.0-0'}}</del
+        >
+      </h3>
+
+      <!-- Details -->
+      <div class="details-box">
+        <div class="detail-row">
+          <span>Included Kilometers</span>
+          <span *ngIf="booking_type=='Oneway'">{{searchResult.distance}}</span>
+          <span *ngIf="booking_type=='Roundway'"
+            >{{searchResult.all_km}} KM</span
+          >
+          <span *ngIf="booking_type=='Local'">{{searchResult.distance}}</span>
+        </div>
+        <div class="detail-row">
+          <span>Extra KM Fare</span>
+          <span>₹{{car.extra_km}}/km</span>
+        </div>
+        <div class="detail-row">
+          <span>Driver Charges</span>
+          <span>Included</span>
+        </div>
+        <div class="detail-row">
+          <span>Night Charges</span>
+          <span>Included</span>
+        </div>
+        <div class="detail-row">
+          <span>Pickup Date</span>
+          <span>{{pickup_date}}</span>
+        </div>
+        <div class="detail-row" *ngIf="booking_type=='Roundway'">
+          <span>Return Date</span>
+          <span>{{return_date}}</span>
+        </div>
+      </div>
+
+      <!-- Booking Terms -->
+      <div class="terms-link">
+        <a routerLink="/terms-and-condition">Booking Terms</a>
+      </div>
+
+      <div class="terms-link">
+        <p (click)="haveBilling()" [class.active]="classApplied2">
+          Have Billing Info?
+        </p>
+
+        <!-- hide/show works with CSS -->
+        <div class="coupenWriter" [ngClass]="{ 'active': classApplied2 }">
+          <ion-item>
+            <ion-input placeholder="Billing Name (If Any)" type="text" [(ngModel)]="billName"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input placeholder="GST No (If Any)" type="text" [(ngModel)]="gstNo"></ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <!-- Advance -->
+      <p class="advance">
+        Pay ₹ {{(car.advance_amount) * days | number:'1.0-0'}} only and book
+        your cab
+      </p>
+
+      <!-- Book Button -->
+      <div class="btnWrapper">
+        <ion-button
+          expand="block"
+          shape="round"
+          color="secondary"
+          (click)="bookCab(car,searchResult.type)"
+        >
+          Book Now
+        </ion-button>
+      </div>
+    </ion-row>
+  </div>
+</ion-content>

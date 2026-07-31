@@ -1,0 +1,471 @@
+<ion-header class="custom-header">
+  <ion-toolbar style="background: transparent !important">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title> </ion-title>
+
+    <ion-buttons slot="end">
+      <img src="assets/images/appLogo.png" class="logo" />
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12">
+        <mat-tab-group class="yellow-tabs" mat-align-tabs="start">
+          <mat-tab label="OUTSTATION">
+            <mat-tab-group class="black-tabs" mat-align-tabs="start">
+              <mat-tab label="ROUND TRIP">
+                <div style="padding: 10px">
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Pickup Date and Time
+                  </ion-label>
+
+                  <ion-item
+                    id="open-date-modal"
+                    lines="none"
+                    class="custom-input"
+                    (click)="openRoundTripPickUpDateModal()"
+                  >
+                    <ion-input
+                      class="form-input"
+                      type="text"
+                      [readonly]="true"
+                      placeholder="Pickup Date and Time"
+                      [value]="formattedRoundTripPickupDate"
+                    >
+                    </ion-input>
+                  </ion-item>
+
+                  <!-- Pickup Address -->
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Pickup Address
+                  </ion-label>
+                  <ion-item class="custom-input" lines="none">
+                    <ion-icon name="location-outline" slot="start"></ion-icon>
+                    <ion-input
+                      placeholder="Search a place"
+                      (ionInput)="UpdateSearchResults('Pickup')"
+                      [(ngModel)]="pickAdress"
+                    ></ion-input>
+                    <div class="nearbyWrapper">
+                      <ion-icon
+                        name="paper-plane"
+                        class="nearby"
+                        (click)="getPickloc('nearme')"
+                      ></ion-icon>
+                    </div>
+                  </ion-item>
+                  <div class="searchRes" *ngIf="showNearbyPickup">
+                    <ion-item
+                      lines="none"
+                      no-wrap
+                      *ngFor="let item of autocompletePickupItems"
+                      tappable
+                      (click)="getPickloc(item.description)"
+                    >
+                      <ion-label>
+                        <ion-icon name="location-outline"></ion-icon>{{
+                        item.description }}
+                      </ion-label>
+                    </ion-item>
+                  </div>
+
+                  <!-- Pickup Address -->
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Destination Address
+                  </ion-label>
+                  <ion-item class="custom-input" lines="none">
+                    <ion-icon name="location-outline" slot="start"></ion-icon>
+                    <ion-input
+                      placeholder="Search a place"
+                      (ionInput)="UpdateSearchResults('Drop')"
+                      [(ngModel)]="dropAddress"
+                    ></ion-input>
+                  </ion-item>
+                  <div class="searchRes" *ngIf="showNearbyDrop">
+                    <ion-item
+                      lines="none"
+                      no-wrap
+                      *ngFor="let item of autocompleteDropItems"
+                      tappable
+                      (click)="getDroploc(item.description)"
+                    >
+                      <ion-label>
+                        <ion-icon name="location-outline"></ion-icon>{{
+                        item.description }}
+                      </ion-label>
+                    </ion-item>
+                  </div>
+
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Return Date
+                  </ion-label>
+
+                  <ion-item
+                    id="open-date-modal"
+                    lines="none"
+                    class="custom-input"
+                    (click)="openRoundTripReturnDateModal()"
+                  >
+                    <ion-input
+                      class="form-input"
+                      type="text"
+                      [readonly]="true"
+                      placeholder="Pickup Date and Time"
+                      [value]="formattedRoundTripReturnDate"
+                    >
+                    </ion-input>
+                  </ion-item>
+                </div>
+
+                <ion-item lines="none">
+                  <ion-checkbox
+                    slot="start"
+                    mode="md"
+                    (ionChange)="radioGroupChange($event)"
+                    color="dark"
+                  ></ion-checkbox>
+                  <ion-label>Need Female Driver</ion-label>
+                </ion-item>
+
+                <ion-button
+                  expand="block"
+                  class="custom-btn"
+                  (click)="ShowOutRound()"
+                  >Show Cabs</ion-button
+                >
+
+                <ion-modal #roundTripPickUpDateModal [cssClass]="'bottom-end'">
+                  <ng-template>
+                    <ion-datetime
+                      presentation="date-time"
+                      hourCycle="h12"
+                      [(ngModel)]="selectedPickupDate"
+                      size="cover"
+                      class="pdbtm10"
+                      [min]="currDate"
+                      [showDefaultButtons]="true"
+                      (ionChange)="onRoundTripPickUpDateChange($event)"
+                    >
+                    </ion-datetime>
+                  </ng-template>
+                </ion-modal>
+
+                <ion-modal #roundTripReturnDateModal [cssClass]="'bottom-end'">
+                  <ng-template>
+                    <ion-datetime
+                      presentation="date-time"
+                      hourCycle="h12"
+                      [(ngModel)]="selectedDropDate"
+                      size="cover"
+                      class="pdbtm10"
+                      [min]="currDate"
+                      [showDefaultButtons]="true"
+                      (ionChange)="onRoundTripReturnDateChange($event)"
+                    >
+                    </ion-datetime>
+                  </ng-template>
+                </ion-modal>
+              </mat-tab>
+              <mat-tab label="ONE WAY TRIP">
+                <div style="padding: 10px">
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Pickup Date and Time
+                  </ion-label>
+
+                  <ion-item
+                    id="open-date-modal"
+                    lines="none"
+                    class="custom-input"
+                    (click)="openOneWayPickUpDateModal()"
+                  >
+                    <ion-input
+                      class="form-input"
+                      type="text"
+                      [readonly]="true"
+                      placeholder="Pickup Date and Time"
+                      [value]="formattedOneWayPickupDate"
+                    >
+                    </ion-input>
+                  </ion-item>
+
+                  <!-- Pickup Address -->
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Pickup Address
+                  </ion-label>
+                  <ion-item class="custom-input" lines="none">
+                    <ion-icon name="location-outline" slot="start"></ion-icon>
+                    <ion-input
+                      placeholder="Search a place"
+                      (ionInput)="UpdateSearchResults('Pickup')"
+                      [(ngModel)]="pickAdress"
+                    ></ion-input>
+                    <div class="nearbyWrapper">
+                      <ion-icon
+                        name="paper-plane"
+                        class="nearby"
+                        (click)="getPickloc('nearme')"
+                      ></ion-icon>
+                    </div>
+                  </ion-item>
+                  <div class="searchRes" *ngIf="showNearbyPickup">
+                    <ion-item
+                      lines="none"
+                      no-wrap
+                      *ngFor="let item of autocompletePickupItems"
+                      tappable
+                      (click)="getPickloc(item.description)"
+                    >
+                      <ion-label>
+                        <ion-icon name="location-outline"></ion-icon>{{
+                        item.description }}
+                      </ion-label>
+                    </ion-item>
+                  </div>
+
+                  <!-- Pickup Address -->
+                  <ion-label style="padding-left: 13px" position="stacked"
+                    >Destination Address
+                  </ion-label>
+                  <ion-item class="custom-input" lines="none">
+                    <ion-icon name="location-outline" slot="start"></ion-icon>
+                    <ion-input
+                      placeholder="Search a place"
+                      (ionInput)="UpdateSearchResults('Drop')"
+                      [(ngModel)]="dropAddress"
+                    ></ion-input>
+                  </ion-item>
+                  <div class="searchRes" *ngIf="showNearbyDrop">
+                    <ion-item
+                      lines="none"
+                      no-wrap
+                      *ngFor="let item of autocompleteDropItems"
+                      tappable
+                      (click)="getDroploc(item.description)"
+                    >
+                      <ion-label>
+                        <ion-icon name="location-outline"></ion-icon>{{
+                        item.description }}
+                      </ion-label>
+                    </ion-item>
+                  </div>
+
+                  <ion-button
+                    expand="block"
+                    class="custom-btn"
+                    (click)="ShowOutOneway()"
+                    >Show Cabs</ion-button
+                  >
+
+                  <ion-modal #oneWayPickUpDateModal [cssClass]="'bottom-end'">
+                    <ng-template>
+                      <ion-datetime
+                        presentation="date-time"
+                        hourCycle="h12"
+                        [(ngModel)]="selectedOnePickupDate"
+                        size="cover"
+                        class="pdbtm10"
+                        [min]="currDate"
+                        [showDefaultButtons]="true"
+                        (ionChange)="onOneWayPickUpDateChange($event)"
+                      >
+                      </ion-datetime>
+                    </ng-template>
+                  </ion-modal>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </mat-tab>
+          <mat-tab label="Local">
+            <div style="padding: 10px">
+              <ion-label style="padding-left: 13px" position="stacked"
+                >Pickup Date and Time
+              </ion-label>
+
+              <ion-item
+                id="open-date-modal"
+                lines="none"
+                class="custom-input"
+                (click)="openStartDateModal()"
+              >
+                <ion-input
+                  class="form-input"
+                  type="text"
+                  [readonly]="true"
+                  placeholder="Pickup Date and Time"
+                  [value]="formattedStartDate"
+                >
+                </ion-input>
+              </ion-item>
+
+              <!-- Pickup Address -->
+              <ion-label style="padding-left: 13px" position="stacked"
+                >Pickup Address
+              </ion-label>
+              <ion-item class="custom-input" lines="none">
+                <ion-icon name="location-outline" slot="start"></ion-icon>
+                <ion-input
+                  placeholder="Search a place"
+                  (ionInput)="UpdateSearchResults('Pickup')"
+                  [(ngModel)]="pickAdress"
+                ></ion-input>
+                <div class="nearbyWrapper">
+                  <ion-icon
+                    name="paper-plane"
+                    class="nearby"
+                    (click)="getPickloc('nearme')"
+                  ></ion-icon>
+                </div>
+              </ion-item>
+              <div class="searchRes" *ngIf="showNearbyPickup">
+                <ion-item
+                  lines="none"
+                  no-wrap
+                  *ngFor="let item of autocompletePickupItems"
+                  tappable
+                  (click)="getPickloc(item.description)"
+                >
+                  <ion-label>
+                    <ion-icon name="location-outline"></ion-icon>{{
+                    item.description }}
+                  </ion-label>
+                </ion-item>
+              </div>
+
+              <!-- Select Package -->
+              <ion-label style="padding-left: 13px" position="stacked"
+                >Select Package
+              </ion-label>
+
+              <div style="padding-top: 5px">
+                <ion-radio-group
+                  class="package"
+                  (ionChange)="radioPackageChange($event)"
+                  value="strawberries"
+                >
+                  <p *ngFor="let pkg of all_packages">
+                    <ion-radio
+                      slot="start"
+                      mode="md"
+                      [value]="pkg.package_id"
+                      name="package"
+                    ></ion-radio>
+                    <ion-label>{{pkg.package_name}}</ion-label>
+                  </p>
+                </ion-radio-group>
+              </div>
+
+              <!-- Button -->
+              <ion-button
+                expand="block"
+                class="custom-btn"
+                (click)="ShowLocal()"
+                >Show Cabs</ion-button
+              >
+
+              <ion-modal #startDateModal [cssClass]="'bottom-end'">
+                <ng-template>
+                  <ion-datetime
+                    presentation="date-time"
+                    hourCycle="h12"
+                    [(ngModel)]="selectedLocalPickupDate"
+                    size="cover"
+                    class="pdbtm10"
+                    [min]="currDate"
+                    [showDefaultButtons]="true"
+                    (ionChange)="onDateChange($event)"
+                  >
+                  </ion-datetime>
+                </ng-template>
+              </ion-modal>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </ion-col>
+    </ion-row>
+    <!-- <ion-row class="text-center">
+      <ion-col size="12">
+        <ion-list class="featureText">
+          Features
+        </ion-list>
+        <ion-list class="whyChoose">
+          Why choose Happiness Car Rental ?
+        </ion-list>
+      </ion-col>
+    </ion-row> -->
+
+    <ion-card class="feature-card">
+  <ion-card-content>
+    <!-- Title & Subtitle -->
+    <ion-row class="text-center">
+      <ion-col size="12" class="no-padding">
+        <!-- Title -->
+        <ion-list class="featureText"> Features </ion-list>
+        <!-- Subtitle -->
+        <ion-list class="whyChoose">
+          Why choose Happiness Car Rental ?
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <!-- Features List -->
+    <ion-row class="feature-list">
+      <!-- Feature 1 -->
+      <ion-col size="12" class="feature-item">
+        <ion-icon name="car-outline" class="feature-icon"></ion-icon>
+        <div>
+          <h3 class="feature-title">Reliable and Affordable Car Rentals</h3>
+          <p class="feature-desc">
+            Enjoy competitive pricing and transparent rental agreements with no
+            hidden costs.
+          </p>
+        </div>
+      </ion-col>
+
+      <!-- Feature 2 -->
+      <ion-col size="12" class="feature-item">
+        <ion-icon name="happy-outline" class="feature-icon"></ion-icon>
+        <div>
+          <h3 class="feature-title">Excellent Customer Service</h3>
+          <p class="feature-desc">
+            Our friendly and knowledgeable team is always available to assist
+            you with any inquiries or concerns.
+          </p>
+        </div>
+      </ion-col>
+
+      <!-- Feature 3 -->
+      <ion-col size="12" class="feature-item">
+        <ion-icon name="time-outline" class="feature-icon"></ion-icon>
+        <div>
+          <h3 class="feature-title">On-Time Delivery & Pickup</h3>
+          <p class="feature-desc">
+            We value your time and ensure prompt and efficient delivery and
+            pickup of your rental vehicle.
+          </p>
+        </div>
+      </ion-col>
+
+      <!-- Feature 4 -->
+      <ion-col size="12" class="feature-item">
+        <ion-icon name="albums-outline" class="feature-icon"></ion-icon>
+        <div>
+          <h3 class="feature-title">Wide Range of Vehicles</h3>
+          <p class="feature-desc">
+            Choose from a variety of cars to match your budget, style, and
+            travel needs.
+          </p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-card-content>
+</ion-card>
+
+
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,151 @@
+ion-menu ion-content {
+  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+}
+
+ion-menu.md ion-content {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --padding-top: 20px;
+  --padding-bottom: 20px;
+}
+
+ion-menu.md ion-note {
+  margin-bottom: 30px;
+}
+
+ion-menu.md ion-list#inbox-list {
+  border-bottom: 1px solid var(--ion-color-medium, #d7d8da);
+}
+
+ion-menu.md ion-list#inbox-list ion-list-header {
+  font-size: 22px;
+  font-weight: 600;
+  min-height: 20px;
+}
+
+ion-menu.md ion-item {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 4px;
+}
+
+ion-menu.md ion-item.selected {
+  --background: rgba(var(--ion-color-primary-rgb), 0.14);
+}
+
+ion-menu.md ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.md ion-item ion-icon {
+  color: var(--ion-color-primary);
+  margin-right: 15px;
+  max-width: 16px;
+  font-size: 16px;
+}
+
+ion-menu.ios ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 50px;
+}
+
+ion-menu.ios ion-item.selected ion-icon {
+  color: var(--ion-color-primary);
+}
+
+ion-menu.ios ion-item ion-icon {
+  font-size: 24px;
+  color: var(--ion-color-medium);
+}
+
+ion-note {
+  display: inline-block;
+  font-size: 16px;
+  color: var(--ion-color-medium-shade);
+}
+
+/* User profile image wrapper */
+.userImg {
+  width: 50px;
+  height: 50px;
+  padding: 10px 13px;
+  background: var(--ion-color-primary);
+  border-radius: 50%;
+}
+
+.userImg img {
+  max-width: 25px;
+}
+
+/* Divider */
+ion-item-divider {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-light);
+}
+
+/* Nav menu labels */
+.nav-menu ion-label {
+  color: var(--ion-color-dark);
+  font-family: 'Source Sans Pro', sans-serif;
+  display: block;
+  float: left;
+  margin-top: 3px;
+}
+
+.nav-menu ion-label a {
+  color: var(--ion-color-dark);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* Support links */
+.support a {
+  color: var(--ion-color-medium);
+  text-decoration: none;
+}
+
+/* Share App */
+.shareApp ion-icon {
+  color: var(--ion-color-primary);
+  padding-right: 10px;
+  max-width: 20px;
+}
+
+/* Active state */
+.active {
+  border: solid 2px var(--ion-color-primary);
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.active ion-label {
+  color: var(--ion-color-primary);
+}
+
+.zebra-list ion-item:nth-child(odd) {
+  --background: #ffffff;
+}
+.zebra-list ion-item:nth-child(even) {
+  --background: #f7f7f7;
+}
+
+/* Compact list style */
+.compact-list ion-item {
+  --min-height: 36px; /* default ~56px hota hai */
+  font-size: 14px;    /* text chhota */
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-item.support {
+  --inner-padding-end: 0; /* extra padding remove */
+}
+
+ion-item.support .support-link {
+  text-decoration: none;
+  color: inherit;       /* text same as other list items */
+  font-size: 15px;      /* baaki text jaisa size */
+  display: flex;
+  align-items: center;  /* vertical center */
+}

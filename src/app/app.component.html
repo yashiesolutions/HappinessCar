@@ -1,0 +1,124 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu
+      contentId="main-content"
+      side="start"
+      menuId="first"
+      type="overlay"
+    >
+      <ion-header>
+        <ion-toolbar>
+          <div class="ion-text-center ion-padding">
+            <img src="assets/images/appLogo.png" alt="App Logo" />
+          </div>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <ion-list lines="full" class="zebra-list compact-list">
+          <ion-item
+            button
+            (click)="closeMenu()"
+            detail="false"
+            *ngIf="!loggedIn"
+            routerLink="/login"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'sign-in-alt'" slot="start"></fa-icon>
+            Login
+          </ion-item>
+
+          <ion-item
+            button
+            (click)="closeMenu()"
+            detail="false"
+            *ngIf="loggedIn"
+            routerLink="/profile"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'user'" slot="start"></fa-icon>
+            Profile
+          </ion-item>
+
+          <ion-item
+            button
+            (click)="closeMenu()"
+            detail="false"
+            *ngIf="loggedIn"
+            routerLink="/bookings"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'calendar'" slot="start"></fa-icon>
+            Bookings
+          </ion-item>
+
+          <ion-item
+            button
+            (click)="closeMenu()"
+            detail="false"
+            routerLink="/terms-and-condition"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'clipboard'" slot="start"></fa-icon>
+            Terms & Conditions
+          </ion-item>
+
+          <ion-item button detail="false" (click)="AppShare()">
+            <fa-icon [icon]="'share-alt'" slot="start"></fa-icon>
+            Share App
+          </ion-item>
+
+          <ion-item button detail="false" (click)="openPlayStore()">
+            <fa-icon [icon]="'star'" slot="start"></fa-icon>
+            <span>Rate App</span>
+          </ion-item>
+
+          <ion-item button (click)="closeMenu()" detail="false" routerDirection="forward">
+            <fa-icon [icon]="'headphones'" slot="start"></fa-icon>
+            Help
+          </ion-item>
+
+          <ion-item
+            button
+            (click)="closeMenu()"
+            detail="false"
+            routerLink="/faq"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'list'" slot="start"></fa-icon>
+            FAQ
+          </ion-item>
+
+          <ion-item
+            button
+            detail="false"
+            (click)="closeMenu()"
+            routerLink="/account-deletion"
+            routerDirection="forward"
+          >
+            <fa-icon [icon]="'trash'" slot="start"></fa-icon>
+            Account Delete
+          </ion-item>
+          <ion-item (click)="closeMenu()"  class="support" lines="none">
+            <fa-icon [icon]="'phone'" slot="start"></fa-icon>
+            <a href="tel:+918329370307" class="support-link">+91 83293 70307</a>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+
+      <ion-footer class="ion-padding">
+        <ion-button
+          expand="block"
+          color="danger"
+          shape="round"
+          (click)="logout()"
+        >
+          Log out
+          <ion-icon name="log-out-outline" slot="end"></ion-icon>
+        </ion-button>
+      </ion-footer>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

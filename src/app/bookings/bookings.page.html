@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Bookings</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <div>
+    <ion-grid>
+      <div class="bookingBox" *ngFor="let book of bookings">
+        <ion-card (click)="viewBooking(book.book_id)">
+          <ion-row class="topRow">
+            <ion-col size="5">
+              <p><span>{{book.type}}</span><span>Car: {{book.type_name}}</span></p>
+            </ion-col>
+            <ion-col size="7" class="text-right">
+              <p><span>Pickup & Drop Date</span> {{book.pickup_date | date}} - {{book.return_date | date}}</p>
+            </ion-col>
+          </ion-row>
+          <ion-row class="bookDetails mtb15">
+            <ion-col size="3">
+              <div class="hotelImg" style="background: url({{book.type_img}});">
+              </div>
+              <img [src]="book.type_img" />
+            </ion-col>
+            <ion-col size="9">
+              <p><span>From:</span> {{book.pickup_address}} <span *ngIf="book.type!='local'">- To:</span>
+                {{book.destination_address}}</p>
+            </ion-col>
+          </ion-row>
+          <ion-row class="bottomBar">
+            <ion-col size="6">
+              <p><span>Advance Paid:-</span> ₹ {{book.advance_pay_amount | number:'1.0-0'}}</p>
+            </ion-col>
+            <ion-col size="6">
+              <p><span>Balance :-</span> ₹ {{book.amount + book.driver_da + book.gst_amount - book.advance_pay_amount |
+                number:'1.0-0'}}</p>
+            </ion-col>
+          </ion-row>
+        </ion-card>
+      </div>
+    </ion-grid>
+  </div>
+</ion-content>

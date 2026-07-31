@@ -1,0 +1,48 @@
+/* Card Styling */
+.delete-card {
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Input Items */
+.themed-item {
+  --highlight-color-focused: var(--ion-color-warning);
+  --color-focused: var(--ion-color-warning);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* Themed Button (login/profile style) */
+.theme-btn {
+  --background: var(--ion-color-warning);
+  --background-hover: #e0a800; /* slightly darker shade */
+  --color: #fff;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* Overall alert style */
+.custom-alert .alert-button {
+  --color: #000; /* Black text */
+  font-weight: 600;
+}
+
+/* Cancel button */
+.alert-cancel-btn {
+  --color: #666; /* Greyish black */
+}
+
+/* Delete button */
+.alert-delete-btn {
+  --color: #000; /* Pure black */
+}
+
+ion-button.custom-btn {
+  --background: #292a2a !important;   /* same as login */
+  --color: #fff;
+  --border-radius: 25px;
+  --box-shadow: 0 4px 8px rgba(0, 150, 136, 0.3);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
